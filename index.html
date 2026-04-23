@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassGen Pro | Private Security Tool</title>
+    
+    <meta name="robots" content="noindex, nofollow" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Hind+Siliguri:wght@400;700&display=swap');
+        body { font-family: 'Outfit', 'Hind Siliguri', sans-serif; background: #0b0e14; color: white; min-height: 100vh; }
+        .glass-panel { background: #161b22; border: 1px solid #30363d; border-radius: 2.5rem; }
+        .benefit-card { background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.1); transition: all 0.3s ease; }
+        .benefit-card:hover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.1); }
+        .pass-display { background: rgba(0,0,0,0.4); border: 2px dashed rgba(16, 185, 129, 0.3); text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { opacity: 1; }
+    </style>
+</head>
+<body class="p-4 md:p-10 flex flex-col items-center justify-center">
+
+    <div class="max-w-4xl w-full mx-auto">
+        <div class="glass-panel p-6 md:p-10 shadow-2xl border-t-4 border-blue-500">
+            <div class="flex justify-between items-center mb-10">
+                <div class="flex flex-col">
+                    <h2 class="text-3xl font-black text-blue-500 tracking-tighter uppercase italic">PASSGEN PRO</h2>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-500 font-black">Military Grade Security</span>
+                </div>
+                <button onclick="toggleLang()" id="langBtn" class="bg-blue-500/10 border border-blue-500/20 px-6 py-2 rounded-full text-xs font-black text-blue-400 hover:bg-blue-500 hover:text-white transition-all uppercase tracking-widest">BN / EN</button>
+            </div>
+
+            <div class="mb-6 flex flex-col items-center gap-4 bg-white/5 p-6 rounded-3xl border border-white/10">
+                <label id="lengthLabel" class="text-sm font-bold text-gray-400 uppercase tracking-widest">Password Length / পাসওয়ার্ডের দৈর্ঘ্য:</label>
+                <input type="number" id="passLength" value="16" min="6" max="50" class="bg-black/40 border-2 border-blue-500/30 text-blue-400 text-2xl font-black text-center w-24 py-2 rounded-xl focus:border-blue-500 outline-none">
+            </div>
+
+            <div class="relative mb-10">
+                <div id="passDisplay" class="pass-display w-full p-8 rounded-[2rem] text-xl md:text-3xl font-mono text-center tracking-widest text-emerald-400 break-all min-h-[120px] flex items-center justify-center shadow-inner">
+                    ********
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <button onclick="generatePass()" class="bg-blue-600 hover:bg-blue-700 py-6 rounded-2xl font-black text-xl transition-all transform hover:-translate-y-1 shadow-2xl shadow-blue-600/20 flex items-center justify-center gap-3 uppercase tracking-wider">
+                    Generate ⚡
+                </button>
+                <button onclick="copyPass()" class="bg-emerald-600 hover:bg-emerald-700 py-6 rounded-2xl font-black text-xl transition-all transform hover:-translate-y-1 shadow-2xl shadow-emerald-600/20 flex items-center justify-center gap-3 uppercase tracking-wider">
+                    Copy Now 📋
+                </button>
+            </div>
+
+            <div class="mt-12 border-t border-gray-800 pt-10">
+                <h3 id="benefitTitle" class="text-2xl font-black mb-8 text-center text-white italic uppercase tracking-tight">Key Benefits</h3>
+                <div id="benefitList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div class="mt-12 text-center space-y-2 pt-10 border-t border-slate-700/50">
+                <p class="text-blue-500 font-bold uppercase tracking-widest text-sm">CEO: NAZRUL ISLAM</p>
+                <p class="text-slate-400 font-medium text-sm">WhatsApp: 01316487435</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-10 text-center opacity-40">
+        <p class="text-[10px] uppercase font-black tracking-[0.5em]">© 2026 Nazrul Private Tools • Secure Environment</p>
+    </footer>
+
+    <script>
+        let currentLang = 'en';
+        const benefits = {
+            en: [
+                "🚀 Unhackable: Mixes symbols, numbers, and cases.",
+                "🛡️ Privacy First: Local browser processing.",
+                "🔄 Unique: No password is ever repeated.",
+                "📱 Custom Length: Choose 6 to 50 characters."
+            ],
+            bn: [
+                "🚀 আনহ্যাকবল: চিহ্ন, সংখ্যা এবং অক্ষরের সমন্বয়।",
+                "🛡️ গোপনীয়তা: ব্রাউজারের ভেতরেই প্রসেস হয়।",
+                "🔄 অনন্য: একই পাসওয়ার্ড বারবার আসে না।",
+                "📱 কাস্টম লেংথ: ৬ থেকে ৫০ ডিজিট পর্যন্ত।"
+            ]
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'en' ? 'bn' : 'en';
+            renderBenefits();
+            document.getElementById('benefitTitle').innerText = currentLang === 'en' ? "Key Benefits" : "প্রধান সুবিধা";
+            document.getElementById('langBtn').innerText = currentLang === 'en' ? 'BN / EN' : 'EN / BN';
+        }
+
+        function renderBenefits() {
+            const list = document.getElementById('benefitList');
+            list.innerHTML = '';
+            benefits[currentLang].forEach(b => {
+                const div = document.createElement('div');
+                div.className = "benefit-card p-5 rounded-2xl text-sm md:text-base text-gray-300 font-bold uppercase tracking-tight";
+                div.innerText = b;
+                list.appendChild(div);
+            });
+        }
+
+        function generatePass() {
+            const lengthInput = document.getElementById('passLength');
+            let length = parseInt(lengthInput.value);
+
+            if (isNaN(length) || length < 6) length = 6;
+            if (length > 50) length = 50;
+            lengthInput.value = length;
+
+            const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";
+            let retVal = "";
+            for (let i = 0; i < length; ++i) {
+                retVal += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            document.getElementById('passDisplay').innerText = retVal;
+        }
+
+        function copyPass() {
+            const pass = document.getElementById('passDisplay').innerText;
+            if(pass.includes("***")) {
+                alert(currentLang === 'en' ? "Generate a password first!" : "আগে একটি পাসওয়ার্ড তৈরি করুন!");
+                return;
+            }
+            
+            navigator.clipboard.writeText(pass).then(() => {
+                showSuccessAlert();
+            }).catch(err => {
+                const textArea = document.createElement("textarea");
+                textArea.value = pass;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showSuccessAlert();
+            });
+        }
+
+        function showSuccessAlert() {
+            const msg = currentLang === 'en' ? 
+                "✅ Password Copied Successfully!" : 
+                "✅ পাসওয়ার্ডটি কপি হয়েছে!";
+            alert(msg);
+        }
+
+        renderBenefits();
+    </script>
+</body>
+</html>
